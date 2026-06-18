@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Gradient page header -->
+  <header class="page-header">
+    <div class="header-inner">
+      <h1>Customer Management System</h1>
+      <p>Manage your customers with ease — Create, Read, Update, Delete</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ============ FORM CARD ============ -->
+    <section class="card">
+      <div class="card-header">
+        <h2 id="formTitle">Add New Customer</h2>
+        <span class="badge" id="modeBadge">CREATE MODE</span>
+      </div>
+
+      <form id="customerForm" novalidate>
+        <div class="form-grid">
+          <!-- Customer ID (auto) -->
+          <div class="form-group">
+            <label for="customerId">Customer ID</label>
+            <input type="text" id="customerId" name="customerId" readonly />
+          </div>
+
+          <!-- Name -->
+          <div class="form-group">
+            <label for="name">Customer Name <span class="req">*</span></label>
+            <input type="text" id="name" name="name" placeholder="John Doe" />
+            <span class="error" id="err-name"></span>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Email Address <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="john@example.com" />
+            <span class="error" id="err-email"></span>
+          </div>
+
+          <!-- Mobile -->
+          <div class="form-group">
+            <label for="mobile">Mobile Number <span class="req">*</span></label>
+            <input type="text" id="mobile" name="mobile" maxlength="10" placeholder="10-digit number" />
+            <span class="error" id="err-mobile"></span>
+          </div>
+
+          <!-- Gender -->
+          <div class="form-group">
+            <label>Gender <span class="req">*</span></label>
+            <div class="radio-group">
+              <label><input type="radio" name="gender" value="Male" /> Male</label>
+              <label><input type="radio" name="gender" value="Female" /> Female</label>
+              <label><input type="radio" name="gender" value="Other" /> Other</label>
+            </div>
+            <span class="error" id="err-gender"></span>
+          </div>
+
+          <!-- DOB -->
+          <div class="form-group">
+            <label for="dob">Date of Birth <span class="req">*</span></label>
+            <input type="date" id="dob" name="dob" />
+            <span class="error" id="err-dob"></span>
+          </div>
+
+          <!-- City -->
+          <div class="form-group">
+            <label for="city">City <span class="req">*</span></label>
+            <select id="city" name="city">
+              <option value="">-- Select City --</option>
+              <option>Mumbai</option>
+              <option>Delhi</option>
+              <option>Bangalore</option>
+              <option>Hyderabad</option>
+              <option>Chennai</option>
+              <option>Kolkata</option>
+              <option>Pune</option>
+              <option>Ahmedabad</option>
+              <option>Jaipur</option>
+              <option>Lucknow</option>
+            </select>
+            <span class="error" id="err-city"></span>
+          </div>
+
+          <!-- State -->
+          <div class="form-group">
+            <label for="state">State <span class="req">*</span></label>
+            <select id="state" name="state">
+              <option value="">-- Select State --</option>
+              <option>Maharashtra</option>
+              <option>Delhi</option>
+              <option>Karnataka</option>
+              <option>Telangana</option>
+              <option>Tamil Nadu</option>
+              <option>West Bengal</option>
+              <option>Gujarat</option>
+              <option>Rajasthan</option>
+              <option>Uttar Pradesh</option>
+              <option>Kerala</option>
+            </select>
+            <span class="error" id="err-state"></span>
+          </div>
+
+          <!-- Pincode -->
+          <div class="form-group">
+            <label for="pincode">Pincode <span class="req">*</span></label>
+            <input type="text" id="pincode" name="pincode" maxlength="6" placeholder="6-digit pincode" />
+            <span class="error" id="err-pincode"></span>
+          </div>
+
+          <!-- Customer Type -->
+          <div class="form-group">
+            <label for="customerType">Customer Type <span class="req">*</span></label>
+            <select id="customerType" name="customerType">
+              <option value="">-- Select Type --</option>
+              <option>Regular</option>
+              <option>Premium</option>
+              <option>VIP</option>
+            </select>
+            <span class="error" id="err-customerType"></span>
+          </div>
+
+          <!-- Status -->
+          <div class="form-group">
+            <label for="status">Status <span class="req">*</span></label>
+            <select id="status" name="status">
+              <option value="">-- Select Status --</option>
+              <option>Active</option>
+              <option>Inactive</option>
+            </select>
+            <span class="error" id="err-status"></span>
+          </div>
+
+          <!-- Registration Date -->
+          <div class="form-group">
+            <label for="registrationDate">Registration Date <span class="req">*</span></label>
+            <input type="date" id="registrationDate" name="registrationDate" />
+            <span class="error" id="err-registrationDate"></span>
+          </div>
+
+          <!-- Address (full width) -->
+          
+
+        <div class="form-actions">
+          <button type="submit" id="submitBtn" class="btn btn-primary">Add Customer</button>
+          <button type="button" id="resetBtn" class="btn btn-secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ TABLE CARD ============ -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Customer Records</h2>
+        <span class="count-badge">Total: <span id="totalCount">0</span></span>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="searchInput" placeholder="Search by name..." class="toolbar-input" />
+        <select id="filterType" class="toolbar-input">
+          <option value="">All Types</option>
+          <option>Regular</option>
+          <option>Premium</option>
+          <option>VIP</option>
+        </select>
+        <select id="filterStatus" class="toolbar-input">
+          <option value="">All Status</option>
+          <option>Active</option>
+          <option>Inactive</option>
+        </select>
+        <button type="button" id="sortBtn" class="btn btn-outline">Sort by Name ↑</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="customerTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Mobile</th>
+              <th>Gender</th>
+              <th>City</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Reg. Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="customerTableBody">
+            <!-- rows injected by JS -->
+          </tbody>
+        </table>
+        <div id="emptyState" class="empty-state">No customers yet. Add one above to get started.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast container -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
